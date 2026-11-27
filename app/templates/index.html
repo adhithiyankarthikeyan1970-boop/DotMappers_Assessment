@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">DM</div>
+        <div>
+          <h1>DOTMappers</h1>
+          <p>Agentic Research Review</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="new-research">New Research</button>
+        <button class="nav-btn" data-section="monitor">Agent Monitor</button>
+        <button class="nav-btn" data-section="plan">Research Plan</button>
+        <button class="nav-btn" data-section="approvals">
+          Human Approval Center
+          <span id="nav-approval-badge" class="pill-count hidden">0</span>
+        </button>
+        <button class="nav-btn" data-section="reports">Final Reports</button>
+        <button class="nav-btn" data-section="history">Workflow History</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sse-status">
+          <span id="sse-dot" class="dot dot-warn"></span>
+          <span id="sse-label">Connecting SSE...</span>
+        </div>
+        <button id="refresh-all-btn" class="btn btn-secondary btn-sm">Refresh State</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="section-title">System Dashboard</h2>
+          <p id="active-wf-banner" class="muted">No active workflow selected</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="demo-mode-pill" class="status-pill status-warn">DEMO MODE</span>
+          <span id="top-status-pill" class="status-pill status-neutral">IDLE</span>
+        </div>
+      </header>
+
+      <!-- SECTION 1: DASHBOARD -->
+      <section id="sec-dashboard" class="panel-section active">
+        <div class="cards-grid">
+          <div class="stat-card">
+            <span class="stat-label">Application Health</span>
+            <strong id="health-app-status" class="stat-val">Checking...</strong>
+            <small id="health-app-sub" class="muted">FastAPI + LangGraph + SQLite</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Ollama Local LLM</span>
+            <strong id="health-ollama-status" class="stat-val">Checking...</strong>
+            <small id="health-ollama-model" class="muted">Model: -</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">MCP Server (Streamable HTTP)</span>
+            <strong id="health-mcp-status" class="stat-val">Checking...</strong>
+            <small id="health-mcp-tools" class="muted">Tools: -</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Knowledge Base</span>
+            <strong id="health-kb-docs" class="stat-val">0 docs</strong>
+            <small id="health-kb-pages" class="muted">0 pages / 0 chunks</small>
+          </div>
+        </div>
+
+        <div class="cards-grid three-col">
+          <div class="stat-card">
+            <span class="stat-label">Active Workflows</span>
+            <strong id="count-active" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pending Approvals</span>
+            <strong id="count-pending-approvals" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Completed Reports</span>
+            <strong id="count-reports" class="stat-val">0</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Indexed Knowledge Base Sources</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="reindex-kb-btn" class="btn btn-secondary btn-sm">Re-index Knowledge Base</button>
+              <button id="reset-demo-btn" class="btn btn-warn btn-sm">Reset Demo Data</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Subject</th>
+                  <th>Pages</th>
+                  <th>Chunks</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="kb-docs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: NEW RESEARCH -->
+      <section id="sec-new-research" class="panel-section">
+        <div class="card">
+          <h3>Submit AI Research Question</h3>
+          <form id="new-research-form" class="form-grid">
+            <div class="form-group full-width">
+              <label for="research-question">Research Question</label>
+              <textarea id="research-question" rows="4" required placeholder="e.g., How does Retrieval-Augmented Generation (RAG) reduce hallucinations compared to parametric-only Transformers, and how does ReAct combine reasoning with tool actions?"></textarea>
+            </div>
+
+            <div class="preset-row full-width">
+              <span class="muted">Demonstration Scenarios:</span>
+              <button type="button" class="btn btn-chip" data-preset="normal">Scenario A: Enterprise RAG (Normal)</button>
+              <button type="button" class="btn btn-chip" data-preset="contradiction">Scenario B: Vector Retrieval (Contradiction)</button>
+              <button type="button" class="btn btn-chip" data-preset="unsupported">Scenario C: Mars Weather (Unsupported)</button>
+            </div>
+
+            <div class="sim-box full-width">
+              <label class="checkbox-row">
+                <input type="checkbox" id="use-demo-mode" checked />
+                <strong>Demo Mode (Deterministic Grounded Agents — keeps Real MCP &amp; SQLite active)</strong>
+              </label>
+              <small class="muted">Uncheck to use Real Mode (local Ollama LLM inference). Never mislabels demo responses as live LLM output.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="confidence-threshold">Confidence Threshold (<span id="threshold-display">0.70</span>)</label>
+              <input id="confidence-threshold" type="range" min="0.10" max="0.95" step="0.05" value="0.70" />
+            </div>
+
+            <div class="form-group">
+              <label for="max-revisions">Max Revision Cycles</label>
+              <input id="max-revisions" type="number" min="0" max="5" value="2" />
+            </div>
+
+            <div class="sim-box full-width">
+              <label class="checkbox-row">
+                <input type="checkbox" id="sim-enabled" />
+                <strong>Enable Failure Simulation Mode</strong>
+              </label>
+              <div id="sim-options" class="sim-options disabled">
+                <label class="checkbox-row"><input type="checkbox" id="sim-mcp-timeout" /> Simulate MCP Timeout (triggers retry + safe pause)</label>
+                <label class="checkbox-row"><input type="checkbox" id="sim-mcp-malformed" /> Simulate Malformed MCP Response</label>
+                <label class="checkbox-row"><input type="checkbox" id="sim-agent-malformed" /> Simulate Malformed Agent Pydantic Output</label>
+                <label class="checkbox-row"><input type="checkbox" id="sim-ollama-failure" /> Simulate Ollama Connection Failure</label>
+              </div>
+            </div>
+
+            <div class="full-width">
+              <button type="submit" id="start-research-btn" class="btn btn-primary">Start Research Workflow</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- SECTION 3: AGENT EXECUTION MONITOR -->
+      <section id="sec-monitor" class="panel-section">
+        <div class="cards-grid">
+          <div class="stat-card">
+            <span class="stat-label">Workflow State</span>
+            <strong id="mon-state" class="stat-val">-</strong>
+            <small id="mon-checkpoint" class="muted">Checkpoint: -</small>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Revision Cycles</span>
+            <strong id="mon-revisions" class="stat-val">0 / 2</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Agent Call Count</span>
+            <strong id="mon-agent-calls" class="stat-val">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Execution Time</span>
+            <strong id="mon-exec-time" class="stat-val">0 ms</strong>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <div class="agent-card"><h4>Planner Agent</h4><p id="agent-planner-status" class="muted">Idle</p></div>
+          <div class="agent-card"><h4>Research Agent</h4><p id="agent-researcher-status" class="muted">Idle</p></div>
+          <div class="agent-card"><h4>Critic Agent</h4><p id="agent-critic-status" class="muted">Idle</p></div>
+          <div class="agent-card"><h4>Report Agent</h4><p id="agent-reporter-status" class="muted">Idle</p></div>
+        </div>
+
+        <div id="mon-refusal-banner" class="alert-box alert-warn hidden"></div>
+        <div id="mon-error-banner" class="alert-box alert-error hidden"></div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <h3>Agent Execution Timeline</h3>
+            <ul id="execution-timeline" class="timeline-list"></ul>
+          </div>
+          <div class="card">
+            <h3>MCP Tool Discovery</h3>
+            <div id="mcp-discovered-tools" class="tool-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>MCP Tool Invocations &amp; Retry Trace (Redacted)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Tool</th>
+                  <th>Status</th>
+                  <th>Attempts</th>
+                  <th>Duration</th>
+                  <th>Arguments</th>
+                  <th>Output / Error</th>
+                </tr>
+              </thead>
+              <tbody id="mcp-trace-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: RESEARCH PLAN -->
+      <section id="sec-plan" class="panel-section">
+        <div class="card">
+          <h3>Generated Research Plan</h3>
+          <div id="plan-container" class="empty-state">Select or run a workflow to inspect its Planner Agent output.</div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: HUMAN APPROVAL CENTER -->
+      <section id="sec-approvals" class="panel-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Pending &amp; Recent Approval Requests</h3>
+            <button id="refresh-approvals-btn" class="btn btn-secondary btn-sm">Refresh Approvals</button>
+          </div>
+          <div id="approvals-container" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: FINAL REPORTS -->
+      <section id="sec-reports" class="panel-section">
+        <div class="two-col-grid">
+          <div class="card">
+            <h3>Approved Research Reports</h3>
+            <div id="reports-list" class="stack-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Report Details</h3>
+              <div id="report-download-actions" class="hidden">
+                <a id="download-md-link" class="btn btn-secondary btn-sm" href="#" download>Download Markdown</a>
+                <a id="download-pdf-link" class="btn btn-primary btn-sm" href="#" download>Download PDF</a>
+              </div>
+            </div>
+            <div id="report-detail-view" class="empty-state">Select an approved report to inspect its findings, evidence, and citations.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: WORKFLOW HISTORY -->
+      <section id="sec-history" class="panel-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Persisted Workflow History (SQLite)</h3>
+            <button id="refresh-history-btn" class="btn btn-secondary btn-sm">Reload History</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Workflow ID</th>
+                  <th>Mode</th>
+                  <th>Research Question</th>
+                  <th>Status</th>
+                  <th>Revisions</th>
+                  <th>Agent Calls</th>
+                  <th>Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+services:
+  mcp-server:
+    build: .
+    container_name: dotmappers-mcp-server
+    command: ["python", "-m", "app.mcp.server"]
+    environment:
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8001
+      - SQLITE_DB_PATH=data/research_system.db
+      - DOCUMENTS_DIR=data/documents
+      - VECTOR_STORE_DIR=data/vector_store
+      - REPORTS_DIR=data/reports
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  app:
+    build: .
+    container_name: dotmappers-research-app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - MCP_SERVER_URL=http://mcp-server:8001/mcp
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2:latest}
+      - CONFIDENCE_THRESHOLD=${CONFIDENCE_THRESHOLD:-0.70}
+      - MAX_REVISION_CYCLES=${MAX_REVISION_CYCLES:-2}
+      - SQLITE_DB_PATH=data/research_system.db
+      - DOCUMENTS_DIR=data/documents
+      - VECTOR_STORE_DIR=data/vector_store
+      - REPORTS_DIR=data/reports
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      mcp-server:
+        condition: service_healthy

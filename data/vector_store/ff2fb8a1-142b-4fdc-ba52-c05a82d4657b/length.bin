@@ -1,0 +1,2 @@
+invalid type: string "# Empirical RAG Benchmark Study A: Chunk Granularity and Reranking (2024)\n\nSource Reference: https://arxiv.org/abs/2407.01219 (Local Benchmark Digest A)\n\n## Key Empirical Findings on Optimal Chunk Size and Temperature\n\nve context dilution.
+- Dense embeddings from `all-MiniLM-L6-v2` (384 dimensions) provide fast local semantic retrieval with zero paid cloud API dependenc

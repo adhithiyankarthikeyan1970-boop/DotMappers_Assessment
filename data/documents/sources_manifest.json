@@ -1,0 +1,47 @@
+{
+  "01_attention_is_all_you_need.pdf": {
+    "title": "Attention Is All You Need (Transformer Architecture)",
+    "subject": "transformer-architecture",
+    "source_url": "https://arxiv.org/pdf/1706.03762.pdf"
+  },
+  "02_rag_lewis_2020.pdf": {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "subject": "retrieval-augmented-generation",
+    "source_url": "https://arxiv.org/pdf/2005.11401.pdf"
+  },
+  "03_react_agentic_ai_2022.pdf": {
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "subject": "agentic-ai",
+    "source_url": "https://arxiv.org/pdf/2210.03629.pdf"
+  },
+  "04_llm_as_a_judge_2023.pdf": {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "subject": "llm-evaluation",
+    "source_url": "https://arxiv.org/pdf/2306.05685.pdf"
+  },
+  "05_selfcheckgpt_hallucinations_2023.pdf": {
+    "title": "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative LLMs",
+    "subject": "ai-hallucinations",
+    "source_url": "https://arxiv.org/pdf/2303.08896.pdf"
+  },
+  "06_mcp_specification_overview.md": {
+    "title": "Model Context Protocol (MCP) Architecture & Transport Overview",
+    "subject": "mcp-architecture",
+    "source_url": "https://spec.modelcontextprotocol.io/"
+  },
+  "07_rag_chunking_study_a.md": {
+    "title": "Empirical RAG Benchmark Study A: Chunk Granularity and Reranking (2024)",
+    "subject": "rag-benchmarks",
+    "source_url": "https://arxiv.org/abs/2407.01219"
+  },
+  "08_rag_chunking_study_b.md": {
+    "title": "Empirical RAG Benchmark Study B: Long-Context Retrieval and Agentic Critique (2025)",
+    "subject": "rag-benchmarks",
+    "source_url": "https://arxiv.org/abs/2410.05779"
+  },
+  "09_enterprise_rag_vector_retrieval.md": {
+    "title": "Enterprise RAG Benefits, Limitations, and Vector Retrieval Synthesis",
+    "subject": "retrieval-augmented-generation",
+    "source_url": "https://arxiv.org/abs/2005.11401"
+  }
+}

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-err" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="860" fill="#0b1120"/>
+  <text x="680" y="38" fill="#f8fafc" font-size="22" font-weight="700" text-anchor="middle">DOTMappers Assessment A — Multi-Agent AI Research Review Architecture</text>
+  <text x="680" y="60" fill="#94a3b8" font-size="13" text-anchor="middle">LangGraph Orchestration · Local Ollama LLM · Genuine MCP Streamable HTTP · SQLite Persistence · Human-in-the-Loop Gates</text>
+
+  <!-- Frontend -->
+  <rect x="40" y="90" width="250" height="170" rx="12" fill="#111827" stroke="#3b82f6" stroke-width="2"/>
+  <text x="165" y="118" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="middle">Interactive Frontend UI</text>
+  <text x="165" y="138" fill="#cbd5e1" font-size="12" text-anchor="middle">HTML / CSS / JS (http://127.0.0.1:8000)</text>
+  <text x="58" y="164" fill="#94a3b8" font-size="11">• Dashboard &amp; Live Health</text>
+  <text x="58" y="182" fill="#94a3b8" font-size="11">• New Research + Failure Sim Toggle</text>
+  <text x="58" y="200" fill="#94a3b8" font-size="11">• Real-Time SSE Execution Monitor</text>
+  <text x="58" y="218" fill="#94a3b8" font-size="11">• Human Approval Center (Approve/Reject/Revise)</text>
+  <text x="58" y="236" fill="#94a3b8" font-size="11">• Final Reports (MD / PDF) &amp; History</text>
+
+  <!-- FastAPI Backend -->
+  <rect x="40" y="310" width="250" height="150" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="165" y="338" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="middle">FastAPI Backend</text>
+  <text x="58" y="365" fill="#94a3b8" font-size="11">• REST API (/api/workflows, /approvals, /reports)</text>
+  <text x="58" y="384" fill="#94a3b8" font-size="11">• SSE Real-Time Event Stream (/api/events)</text>
+  <text x="58" y="403" fill="#94a3b8" font-size="11">• Health Checks (Ollama, MCP, KB, SQLite)</text>
+  <text x="58" y="422" fill="#94a3b8" font-size="11">• Report Export Service (Markdown / PDF)</text>
+  <text x="58" y="441" fill="#94a3b8" font-size="11">• Path &amp; Input Security Validation</text>
+
+  <!-- Human Approval Flow & SQLite -->
+  <rect x="40" y="510" width="250" height="145" rx="12" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="165" y="538" fill="#fde68a" font-size="15" font-weight="700" text-anchor="middle">Human-in-the-Loop Flow</text>
+  <text x="58" y="564" fill="#94a3b8" font-size="11">1. Conflict / Low Confidence / Max Revisions</text>
+  <text x="58" y="582" fill="#94a3b8" font-size="11">2. Publication Approval Gate (Before Save)</text>
+  <text x="58" y="600" fill="#94a3b8" font-size="11">3. Reviewer: APPROVE / REJECT / REQUEST_CHANGES</text>
+  <text x="58" y="618" fill="#94a3b8" font-size="11">4. Resume Workflow from Saved Checkpoint</text>
+  <text x="58" y="636" fill="#fbbf24" font-size="11">Never auto-publishes or treats timeout as OK</text>
+
+  <rect x="40" y="695" width="250" height="130" rx="12" fill="#111827" stroke="#a78bfa" stroke-width="2"/>
+  <text x="165" y="723" fill="#ddd6fe" font-size="15" font-weight="700" text-anchor="middle">SQLite Persistence (WAL)</text>
+  <text x="58" y="748" fill="#94a3b8" font-size="11">• workflows (full typed state + traces)</text>
+  <text x="58" y="766" fill="#94a3b8" font-size="11">• approvals (requests, decisions, comments)</text>
+  <text x="58" y="784" fill="#94a3b8" font-size="11">• reports (approved report metadata)</text>
+  <text x="58" y="802" fill="#94a3b8" font-size="11">• Restart Recovery &amp; Checkpoint Resume</text>
+
+  <!-- LangGraph Orchestration Box -->
+  <rect x="340" y="90" width="580" height="490" rx="14" fill="#0f172a" stroke="#6366f1" stroke-width="2"/>
+  <text x="630" y="118" fill="#c7d2fe" font-size="16" font-weight="700" text-anchor="middle">LangGraph StateGraph Orchestration (Typed State + Guardrails)</text>
+
+  <!-- Planner -->
+  <rect x="370" y="142" width="160" height="92" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="450" y="166" fill="#93c5fd" font-size="13" font-weight="700" text-anchor="middle">1. Planner Agent</text>
+  <text x="450" y="185" fill="#cbd5e1" font-size="11" text-anchor="middle">Objectives &amp; Subtasks</text>
+  <text x="450" y="202" fill="#cbd5e1" font-size="11" text-anchor="middle">Selects MCP Tools</text>
+  <text x="450" y="219" fill="#94a3b8" font-size="10" text-anchor="middle">Pydantic: ResearchPlan</text>
+
+  <!-- Researcher -->
+  <rect x="560" y="142" width="160" height="92" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="640" y="166" fill="#93c5fd" font-size="13" font-weight="700" text-anchor="middle">2. Research Agent</text>
+  <text x="640" y="185" fill="#cbd5e1" font-size="11" text-anchor="middle">MCP Tool Discovery</text>
+  <text x="640" y="202" fill="#cbd5e1" font-size="11" text-anchor="middle">Cites Doc, Page, Chunk</text>
+  <text x="640" y="219" fill="#94a3b8" font-size="10" text-anchor="middle">Pydantic: ResearchOutput</text>
+
+  <!-- Critic -->
+  <rect x="745" y="142" width="155" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="822" y="166" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">3. Critic Agent</text>
+  <text x="822" y="185" fill="#cbd5e1" font-size="11" text-anchor="middle">Citation &amp; Conflict Audit</text>
+  <text x="822" y="202" fill="#cbd5e1" font-size="11" text-anchor="middle">PASS / REVISE / REVIEW</text>
+  <text x="822" y="219" fill="#94a3b8" font-size="10" text-anchor="middle">Pydantic: CriticEvaluation</text>
+
+  <!-- Safe Refusal -->
+  <rect x="745" y="275" width="155" height="72" rx="10" fill="#1f1722" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="822" y="300" fill="#fca5a5" font-size="13" font-weight="700" text-anchor="middle">Safe Refusal</text>
+  <text x="822" y="318" fill="#cbd5e1" font-size="11" text-anchor="middle">Out-of-KB / Insufficient</text>
+  <text x="822" y="335" fill="#94a3b8" font-size="10" text-anchor="middle">Blocks fabricated report</text>
+
+  <!-- Human Review Gate -->
+  <rect x="555" y="275" width="165" height="72" rx="10" fill="#1f1c12" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="637" y="300" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">Human Review Gate</text>
+  <text x="637" y="318" fill="#cbd5e1" font-size="11" text-anchor="middle">PAUSED_HUMAN_REVIEW</text>
+  <text x="637" y="335" fill="#94a3b8" font-size="10" text-anchor="middle">Conflict / Low Conf / Retry</text>
+
+  <!-- Report Agent -->
+  <rect x="370" y="385" width="165" height="82" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="452" y="408" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">4. Report Agent</text>
+  <text x="452" y="427" fill="#cbd5e1" font-size="11" text-anchor="middle">Runs ONLY after PASS</text>
+  <text x="452" y="444" fill="#94a3b8" font-size="10" text-anchor="middle">Pydantic: ResearchReport</text>
+
+  <!-- Publication Approval Gate -->
+  <rect x="565" y="385" width="170" height="82" rx="10" fill="#1f1c12" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="650" y="408" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">Publication Gate</text>
+  <text x="650" y="427" fill="#cbd5e1" font-size="11" text-anchor="middle">PAUSED_PUB_APPROVAL</text>
+  <text x="650" y="444" fill="#94a3b8" font-size="10" text-anchor="middle">Explicit Approval Needed</text>
+
+  <!-- Save Report Node -->
+  <rect x="760" y="385" width="140" height="82" rx="10" fill="#13251e" stroke="#10b981" stroke-width="1.5"/>
+  <text x="830" y="408" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">Save Report</text>
+  <text x="830" y="427" fill="#cbd5e1" font-size="11" text-anchor="middle">MCP Verified Save</text>
+  <text x="830" y="444" fill="#94a3b8" font-size="10" text-anchor="middle">COMPLETED</text>
+
+  <!-- Guardrails bar -->
+  <rect x="370" y="495" width="530" height="65" rx="8" fill="#111827" stroke="#475569" stroke-width="1"/>
+  <text x="635" y="518" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Guardrails &amp; Failure Recovery</text>
+  <text x="635" y="538" fill="#94a3b8" font-size="11" text-anchor="middle">Max Revision Cycles · Max Graph Iterations · Timeout + Exponential Backoff · Pydantic Repair Retries · Execution Traces</text>
+
+  <!-- Ollama Box -->
+  <rect x="340" y="610" width="260" height="215" rx="12" fill="#111827" stroke="#22d3ee" stroke-width="2"/>
+  <text x="470" y="640" fill="#67e8f9" font-size="15" font-weight="700" text-anchor="middle">Local Ollama Inference</text>
+  <text x="470" y="662" fill="#cbd5e1" font-size="12" text-anchor="middle">http://127.0.0.1:11434</text>
+  <text x="358" y="692" fill="#94a3b8" font-size="11">• Configurable Model (llama3.2:latest / :3b)</text>
+  <text x="358" y="712" fill="#94a3b8" font-size="11">• Strict JSON Schema Mode</text>
+  <text x="358" y="732" fill="#94a3b8" font-size="11">• Structured Output Validation + Retry</text>
+  <text x="358" y="752" fill="#94a3b8" font-size="11">• Graceful Offline Error Handling</text>
+  <text x="358" y="772" fill="#94a3b8" font-size="11">• Zero Paid Cloud APIs</text>
+
+  <!-- MCP Client Box -->
+  <rect x="635" y="610" width="285" height="215" rx="12" fill="#111827" stroke="#34d399" stroke-width="2"/>
+  <text x="777" y="640" fill="#6ee7b7" font-size="15" font-weight="700" text-anchor="middle">MCP Client (Official SDK)</text>
+  <text x="777" y="662" fill="#cbd5e1" font-size="12" text-anchor="middle">Streamable HTTP ClientSession</text>
+  <text x="653" y="692" fill="#94a3b8" font-size="11">• Live Tool Discovery (list_tools)</text>
+  <text x="653" y="712" fill="#94a3b8" font-size="11">• Input &amp; Output Pydantic Validation</text>
+  <text x="653" y="732" fill="#94a3b8" font-size="11">• Per-Call Timeout Enforcement</text>
+  <text x="653" y="752" fill="#94a3b8" font-size="11">• Exponential Backoff Retry Policy</text>
+  <text x="653" y="772" fill="#94a3b8" font-size="11">• Redacted Execution Trace Logging</text>
+
+  <!-- MCP Server & Four Tools -->
+  <rect x="960" y="90" width="360" height="330" rx="12" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <text x="1140" y="118" fill="#6ee7b7" font-size="15" font-weight="700" text-anchor="middle">Standalone MCP Server (:8001/mcp)</text>
+  <text x="1140" y="138" fill="#94a3b8" font-size="11" text-anchor="middle">FastMCP · Streamable HTTP · /health endpoint</text>
+
+  <rect x="980" y="155" width="320" height="52" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="994" y="176" fill="#7dd3fc" font-size="12" font-weight="700">1. search_knowledge_base [READ-ONLY]</text>
+  <text x="994" y="195" fill="#94a3b8" font-size="10">Semantic vector search + filters + metadata + scores</text>
+
+  <rect x="980" y="218" width="320" height="52" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="994" y="239" fill="#7dd3fc" font-size="12" font-weight="700">2. get_document_section [READ-ONLY]</text>
+  <text x="994" y="258" fill="#94a3b8" font-size="10">Exact document content by document_id, page, section</text>
+
+  <rect x="980" y="281" width="320" height="52" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+  <text x="994" y="302" fill="#fde68a" font-size="12" font-weight="700">3. request_human_approval [WRITE]</text>
+  <text x="994" y="321" fill="#94a3b8" font-size="10">Creates persistent approval gate in SQLite</text>
+
+  <rect x="980" y="344" width="320" height="58" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+  <text x="994" y="365" fill="#fde68a" font-size="12" font-weight="700">4. save_research_report [WRITE]</text>
+  <text x="994" y="384" fill="#94a3b8" font-size="10">Rejects save unless valid APPROVE publication gate exists</text>
+
+  <!-- Knowledge Base + Embeddings + Vector DB -->
+  <rect x="960" y="455" width="360" height="215" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1140" y="485" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="middle">Local Knowledge Base &amp; Vector DB</text>
+  <text x="980" y="514" fill="#cbd5e1" font-size="12" font-weight="600">Documents (data/documents/)</text>
+  <text x="980" y="532" fill="#94a3b8" font-size="11">• 5+ AI Research PDFs &amp; Docs (100+ pages total)</text>
+  <text x="980" y="550" fill="#94a3b8" font-size="11">• PyMuPDF / pdfplumber page extraction</text>
+  <text x="980" y="576" fill="#cbd5e1" font-size="12" font-weight="600">Local Embeddings &amp; ChromaDB</text>
+  <text x="980" y="594" fill="#94a3b8" font-size="11">• Chunk Size 750 chars / Overlap 150 chars</text>
+  <text x="980" y="612" fill="#94a3b8" font-size="11">• Local all-MiniLM-L6-v2 (384-d ONNX / ST)</text>
+  <text x="980" y="630" fill="#94a3b8" font-size="11">• Persistent Vector Store (data/vector_store/)</text>
+  <text x="980" y="648" fill="#fbbf24" font-size="11">• Untrusted Data Isolation (No prompt injection exec)</text>
+
+  <!-- Report Storage -->
+  <rect x="960" y="695" width="360" height="130" rx="12" fill="#111827" stroke="#10b981" stroke-width="2"/>
+  <text x="1140" y="725" fill="#6ee7b7" font-size="15" font-weight="700" text-anchor="middle">Approved Report Storage</text>
+  <text x="980" y="752" fill="#94a3b8" font-size="11">• data/reports/*.md (Markdown briefs)</text>
+  <text x="980" y="772" fill="#94a3b8" font-size="11">• On-demand PDF export via ReportLab</text>
+  <text x="980" y="792" fill="#94a3b8" font-size="11">• Strictly gated by approval_reference validation</text>
+
+  <!-- Arrows -->
+  <line x1="165" y1="260" x2="165" y2="306" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="365" x2="336" y2="365" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="165" y1="460" x2="165" y2="506" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-warn)"/>
+  <line x1="165" y1="655" x2="165" y2="691" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Graph internal flow -->
+  <line x1="530" y1="188" x2="556" y2="188" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="720" y1="188" x2="741" y2="188" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- Revise loop -->
+  <path d="M 800 142 Q 720 112 640 140" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-warn)"/>
+  <text x="720" y="132" fill="#fbbf24" font-size="10" text-anchor="middle">REVISE Loop</text>
+
+  <!-- Critic -> Human Review / Safe Refusal / Report -->
+  <line x1="775" y1="234" x2="670" y2="273" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-warn)"/>
+  <line x1="822" y1="234" x2="822" y2="271" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-err)"/>
+  <path d="M 745 220 Q 520 265 452 381" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-ok)"/>
+  <text x="530" y="280" fill="#34d399" font-size="10">PASS</text>
+
+  <line x1="535" y1="426" x2="561" y2="426" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-warn)"/>
+  <line x1="735" y1="426" x2="756" y2="426" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-ok)"/>
+
+  <!-- LangGraph <-> Ollama & MCP Client -->
+  <line x1="470" y1="580" x2="470" y2="606" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="777" y1="580" x2="777" y2="606" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-ok)"/>
+
+  <!-- MCP Client <-> MCP Server -->
+  <path d="M 920 715 L 942 715 L 942 250 L 956 250" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrow-ok)"/>
+  <text x="938" y="485" fill="#6ee7b7" font-size="10" transform="rotate(-90 938 485)" text-anchor="middle">MCP Streamable HTTP</text>
+
+  <!-- MCP Server -> KB & Report Storage & SQLite -->
+  <line x1="1140" y1="420" x2="1140" y2="451" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 1300 375 L 1335 375 L 1335 760 L 1324 760" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrow-ok)"/>
+  <line x1="290" y1="760" x2="335" y2="760" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3"/>
+</svg>
